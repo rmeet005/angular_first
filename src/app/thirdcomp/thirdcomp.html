@@ -1,0 +1,47 @@
+<p>thirdcomp works!</p>
+<input type="color" [(ngModel)]="text">
+{{text}} <br><br>
+
+<input type="text" #data>
+<input type="submit" (click)="fun(data.value)">
+<h1 [style.color] = "textcol">MEET Raval</h1><br><br>
+
+<div *ngFor="let x of arrobj">
+    {{x.id}}--{{x.name}}--{{x.salary}}
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">name</th>
+      <th scope="col">salary</th>
+    </tr>
+  </thead>
+  <tbody >
+    <tr *ngFor="let x of arrobj">
+      <td>{{x.id}}</td>
+      <td>{{x.name}}</td>
+      <td>{{x.salary}}</td>
+    </tr>
+  </tbody>
+</table><br><br>
+
+<input type="number" [(ngModel)]="num">
+
+<div *ngIf="num%2==0 then ifblock else elseblock"></div>
+
+<ng-template #ifblock>
+    EVE NuM
+</ng-template>
+
+<ng-template #elseblock>
+    OdD NuM
+</ng-template>
+
+@if (num%2==0) {
+    <h1>EVE NuM</h1>
+}
+@else {
+    <h1>ODD Num</h1>
+}
